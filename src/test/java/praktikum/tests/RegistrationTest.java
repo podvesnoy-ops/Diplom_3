@@ -44,13 +44,14 @@ public class RegistrationTest extends BaseTest {
     @Severity(SeverityLevel.NORMAL)
     public void registrationWithShortPassword() {
         User user = UserGenerator.getShortPasswordUser();
+        RegisterPage registerPage = new RegisterPage();
 
-        new RegisterPage().open()
+        registerPage.open()
                 .fillData(user.getName(), user.getEmail(), user.getPassword())
                 .clickRegister();
 
-        // Проверяем появление ошибки
-        $("p.input__error").shouldHave(text("Некорректный пароль"));
+        // новый: Проверка через тот же объект страницы
+        registerPage.checkErrorText("Некорректный пароль");
     }
 
     @After

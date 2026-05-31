@@ -3,6 +3,8 @@ package praktikum.pages;
 import com.codeborne.selenide.Selenide;
 import com.codeborne.selenide.SelenideElement;
 import io.qameta.allure.Step;
+
+import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Selenide.*;
 import static com.codeborne.selenide.Selectors.byText;
 
@@ -13,7 +15,7 @@ public class RegisterPage {
     private final SelenideElement emailInput = $(byText("Email")).closest(".input__container").$("input");
     private final SelenideElement passwordInput = $(byText("Пароль")).closest(".input__container").$("input");
     private final SelenideElement loginLink = $("a[href='/login']");
-
+    private final SelenideElement errorText = $(".input__error");
     //Кнопка Зарегистрироваться
     private final SelenideElement registerButton = $(byText("Зарегистрироваться"));
 
@@ -42,4 +44,9 @@ public class RegisterPage {
         loginLink.click();
     }
 
+
+    //Проверка текста ошибки
+    public void checkErrorText(String expectedText) {
+        errorText.shouldHave(text(expectedText));
+    }
 }
